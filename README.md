@@ -8,6 +8,8 @@ A computational simulation modeling gravitational interactions of multiple celes
 
 ## 📖 Overview
 
+**[🌍 Try the Live Web Simulation Here!](https://anshumanug24-ops.github.io/n-body-simulation/)**
+
 This project implements an N-body gravitational simulation that models the motion of celestial bodies under mutual gravitational attraction. The simulation supports multiple numerical integration schemes and provides real-time visualization of orbital trajectories.
 
 ## ✨ Features

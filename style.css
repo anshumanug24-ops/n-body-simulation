@@ -1,6 +1,6 @@
-/* ========================================
+
    N-Body Gravitational Simulation — Styles
-   ======================================== */
+   
 
 :root {
     --bg-primary: #0a0e17;
@@ -39,7 +39,7 @@ body {
     height: 100vh;
 }
 
-/* ---- Canvas ---- */
+/* Canvas  */
 #simCanvas {
     position: fixed;
     top: 0;
@@ -49,7 +49,7 @@ body {
     z-index: 0;
 }
 
-/* ---- Title ---- */
+/* Title  */
 .title-overlay {
     position: fixed;
     top: 24px;
@@ -81,7 +81,7 @@ body {
     margin-top: 4px;
 }
 
-/* ---- HUD Panels ---- */
+/* HUD Panels  */
 .hud-panel {
     position: fixed;
     z-index: 10;
@@ -137,7 +137,7 @@ body {
     gap: 8px;
 }
 
-/* ---- Pulse dot ---- */
+/* Pulse dot */
 .dot {
     width: 6px;
     height: 6px;
@@ -155,7 +155,7 @@ body {
     50% { opacity: 0.4; box-shadow: 0 0 8px var(--success); }
 }
 
-/* ---- Stat rows ---- */
+/* Stat rows */
 .stat-row {
     display: flex;
     justify-content: space-between;
@@ -181,7 +181,7 @@ body {
     color: var(--text-primary);
 }
 
-/* ---- Body legend ---- */
+/*  Body legend  */
 .body-legend-list {
     display: flex;
     flex-wrap: wrap;
@@ -223,7 +223,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.04);
 }
 
-/* ---- Controls ---- */
+/* Controls  */
 .control-group {
     margin-bottom: 12px;
 }
@@ -295,7 +295,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
     box-shadow: 0 0 14px rgba(79, 195, 247, 0.6);
 }
 
-/* ---- Buttons ---- */
+/*  Buttons */
 .btn-row {
     display: flex;
     gap: 8px;
@@ -354,7 +354,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
     background: rgba(79, 195, 247, 0.06);
 }
 
-/* ---- Energy graph ---- */
+/* Energy graph  */
 #energyCanvas {
     width: 100%;
     height: 120px;
@@ -385,7 +385,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
     display: inline-block;
 }
 
-/* ---- Responsive ---- */
+/* Responsive */
 @media (max-width: 1200px) {
     .top-right, .bottom-right {
         display: none;
@@ -407,7 +407,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
     }
 }
 
-/* ---- Scrollbar ---- */
+/* Scrollbar */
 ::-webkit-scrollbar {
     width: 4px;
 }

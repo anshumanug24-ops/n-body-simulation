@@ -1,11 +1,11 @@
-"""
+
 N-Body Gravitational Simulation
-================================
+
 A computational simulation modeling gravitational interactions of multiple
 celestial bodies using Newtonian mechanics and numerical integration methods.
 
 Author: Anshuman Upadhyay
-"""
+
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -13,10 +13,10 @@ from matplotlib.animation import FuncAnimation
 import argparse
 
 
-# ======================== PHYSICS ENGINE ========================
+# PHYSICS ENGINE 
 
 class Body:
-    """Represents a celestial body with mass, position, and velocity."""
+    "Represents a celestial body with mass, position, and velocity."
     
     def __init__(self, name, mass, position, velocity, color='white'):
         self.name = name
@@ -36,7 +36,7 @@ G = 6.674e-11
 
 
 def compute_gravitational_forces(bodies):
-    """Compute pairwise gravitational forces on all bodies."""
+    "Compute pairwise gravitational forces on all bodies."
     n = len(bodies)
     forces = np.zeros((n, 2), dtype=np.float64)
     
@@ -59,10 +59,10 @@ def compute_gravitational_forces(bodies):
     return forces
 
 
-# ======================== INTEGRATORS ========================
+#  INTEGRATORS 
 
 def euler_step(bodies, dt):
-    """Euler method integration (1st order)."""
+    "Euler method integration (1st order)."
     forces = compute_gravitational_forces(bodies)
     
     for i, body in enumerate(bodies):
@@ -73,7 +73,7 @@ def euler_step(bodies, dt):
 
 
 def verlet_step(bodies, dt):
-    """Velocity Verlet integration (2nd order, symplectic)."""
+    "Velocity Verlet integration (2nd order, symplectic)."
     # Half-step velocity update
     forces_old = compute_gravitational_forces(bodies)
     
@@ -92,7 +92,7 @@ def verlet_step(bodies, dt):
 
 
 def rk4_step(bodies, dt):
-    """Runge-Kutta 4th order integration."""
+    "Runge-Kutta 4th order integration."
     n = len(bodies)
     
     # Save initial state
@@ -100,7 +100,7 @@ def rk4_step(bodies, dt):
     vel0 = np.array([b.velocity.copy() for b in bodies])
     
     def get_accelerations(positions):
-        """Compute accelerations for given positions."""
+        "Compute accelerations for given positions."
         acc = np.zeros((n, 2), dtype=np.float64)
         for i in range(n):
             for j in range(i + 1, n):
@@ -139,10 +139,10 @@ def rk4_step(bodies, dt):
         body.update_trajectory()
 
 
-# ======================== ENERGY ANALYSIS ========================
+# ENERGY ANALYSIS 
 
 def compute_total_energy(bodies):
-    """Compute total kinetic + potential energy of the system."""
+    "Compute total kinetic + potential energy of the system."
     kinetic = sum(0.5 * b.mass * np.dot(b.velocity, b.velocity) for b in bodies)
     
     potential = 0.0
@@ -155,10 +155,10 @@ def compute_total_energy(bodies):
     return kinetic + potential
 
 
-# ======================== SCENARIOS ========================
+# SCENARIOS 
 
 def create_binary_star():
-    """Two stars in mutual orbit."""
+    "Two stars in mutual orbit."
     return [
         Body("Star A", 1e30, [-1e11, 0], [0, 2e4], color='#FFD700'),
         Body("Star B", 1e30, [1e11, 0], [0, -2e4], color='#FF6347'),
@@ -166,7 +166,7 @@ def create_binary_star():
 
 
 def create_three_body():
-    """Three-body figure-eight solution."""
+    "Three-body figure-eight solution."
     v = 0.347111
     return [
         Body("Body 1", 1.0, [-0.97, 0], [v, v], color='#00BFFF'),
@@ -176,7 +176,7 @@ def create_three_body():
 
 
 def create_solar_system_inner():
-    """Simplified inner solar system (Sun + 3 planets)."""
+    "Simplified inner solar system (Sun + 3 planets)."
     return [
         Body("Sun", 1.989e30, [0, 0], [0, 0], color='#FFD700'),
         Body("Mercury", 3.285e23, [5.79e10, 0], [0, 4.74e4], color='#B0B0B0'),
@@ -192,16 +192,16 @@ SCENARIOS = {
 }
 
 
-# ======================== VISUALIZATION ========================
+# VISUALIZATION
 
 def run_simulation(scenario='solar_system', integrator='verlet', dt=1000, steps=5000):
-    """Run and visualize the N-body simulation."""
+    "Run and visualize the N-body simulation."
     
     # Setup
     bodies = SCENARIOS[scenario]()
     integrate = {'euler': euler_step, 'verlet': verlet_step, 'rk4': rk4_step}[integrator]
     
-    print(f"🌌 N-Body Simulation")
+    print(f" N-Body Simulation")
     print(f"   Scenario:   {scenario}")
     print(f"   Integrator: {integrator}")
     print(f"   Timestep:   {dt}")
@@ -222,7 +222,7 @@ def run_simulation(scenario='solar_system', integrator='verlet', dt=1000, steps=
             if step % 1000 == 0:
                 print(f"  Step {step:>6d}/{steps}  |  Energy: {e:.6e}")
     
-    print("\n✅ Simulation complete!")
+    print("\n Simulation complete!")
     
     # Energy conservation analysis
     if energies:
@@ -265,10 +265,10 @@ def run_simulation(scenario='solar_system', integrator='verlet', dt=1000, steps=
     plt.tight_layout()
     plt.savefig('simulation_output.png', dpi=150, facecolor='#0a0a2e', bbox_inches='tight')
     plt.show()
-    print("📊 Plot saved to simulation_output.png")
+    print(" Plot saved to simulation_output.png")
 
 
-# ======================== MAIN ========================
+# MAIN
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='N-Body Gravitational Simulation')

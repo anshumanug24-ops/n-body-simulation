@@ -1,6 +1,6 @@
-/* ===========================================================
-   N-Body Gravitational Simulation Engine
-   ===========================================================
+
+   //N-Body Gravitational Simulation Engine
+   
    Full N-body simulation with:
    - Arbitrary number of bodies (3 to 200+)
    - RK4, Leapfrog, Euler integrators
@@ -9,12 +9,12 @@
    - Collision merging, dynamic body colors & glow
    - Smooth orbital trails with gradient fade
    - Starfield background with parallax
-   =========================================================== */
+   
 
 (() => {
     "use strict";
 
-    // ─── Color Palette Generator ───────────────────────────────
+    //  Color  Generator 
     function generateColor(index, total) {
         // Generate visually distinct, vibrant colors using golden angle
         const hue = (index * 137.508) % 360;
@@ -41,7 +41,7 @@
         return `#${f(0)}${f(8)}${f(4)}`;
     }
 
-    // ─── Preset Initial Conditions ─────────────────────────────
+    // Preset Initial Conditions 
     const PRESETS = {
         figure8: {
             name: "Figure-8 (3 Body)",
@@ -196,7 +196,7 @@
         },
     };
 
-    // ─── Generators ────────────────────────────────────────────
+    // Generators 
     function generateCluster(n, radius, minMass, maxMass) {
         const bodies = [];
         for (let i = 0; i < n; i++) {
@@ -250,7 +250,7 @@
         return bodies;
     }
 
-    // ─── State ─────────────────────────────────────────────────
+    //  State 
     let canvas, ctx, energyCanvas, energyCtx, massCanvas, massCtx;
     let W, H;
     let bodies = [];
@@ -284,10 +284,10 @@
     // Stars
     let stars = [];
 
-    // ─── DOM Elements ──────────────────────────────────────────
+    // DOM Elements 
     const $ = (id) => document.getElementById(id);
 
-    // ─── Initialization ────────────────────────────────────────
+    // Initialization 
     function init() {
         canvas = $("simCanvas");
         if (!canvas) { console.error("Canvas not found!"); return; }
@@ -343,7 +343,7 @@
         }
     }
 
-    // ─── Preset Loading ────────────────────────────────────────
+    // Preset Loading 
     function loadPreset(name) {
         const p = PRESETS[name];
         if (!p) return;
@@ -441,7 +441,7 @@
         massCtx.globalAlpha = 1;
     }
 
-    // ─── Physics Engine ────────────────────────────────────────
+    // Physics Engine 
 
     function computeAccelerations(positions) {
         // positions = [[x, y], ...] for N bodies
@@ -479,7 +479,7 @@
         return bodies.map((b) => [b.x, b.y]);
     }
 
-    // ---- RK4 Integrator ----
+    // RK4 Integrator
     function stepRK4(h) {
         const N = bodies.length;
         const pos = bodies.map((b) => [b.x, b.y]);
@@ -513,7 +513,7 @@
         }
     }
 
-    // ---- Leapfrog (Symplectic) Integrator ----
+    //  Leapfrog (Symplectic) Integrator 
     function stepLeapfrog(h) {
         const pos = getPositions();
         const acc = computeAccelerations(pos);
@@ -536,7 +536,7 @@
         }
     }
 
-    // ---- Euler Integrator ----
+    // Euler Integrator 
     function stepEuler(h) {
         const pos = getPositions();
         const acc = computeAccelerations(pos);
@@ -565,7 +565,7 @@
         simSteps++;
     }
 
-    // ─── Energy & Momentum ─────────────────────────────────────
+    //  Energy & Momentum 
     function computeEnergy() {
         let KE = 0, PE = 0;
         const softSq = softening * softening;
@@ -605,7 +605,7 @@
         return totalMass > 0 ? { x: cx / totalMass, y: cy / totalMass } : { x: 0, y: 0 };
     }
 
-    // ─── Recording Trails ──────────────────────────────────────
+    // Recording Trails 
     function recordTrails() {
         for (let i = 0; i < bodies.length; i++) {
             if (!bodies[i].alive) continue;
@@ -617,7 +617,7 @@
         }
     }
 
-    // ─── Rendering ─────────────────────────────────────────────
+    // Rendering 
     function worldToScreen(wx, wy, ox, oy) {
         return {
             x: W / 2 + (wx - ox) * scale,
@@ -821,7 +821,7 @@
         }
     }
 
-    // ─── HUD Updates ───────────────────────────────────────────
+    //  HUD Updates
     function updateHUD() {
         $("bodyCount").textContent = bodies.filter((b) => b.alive).length;
         $("simTime").textContent = simTime.toFixed(2);
@@ -852,7 +852,7 @@
         }
     }
 
-    // ─── Controls ──────────────────────────────────────────────
+    // Controls 
     function bindControls() {
         $("presetSelect").addEventListener("change", (e) => {
             const val = e.target.value;
@@ -961,7 +961,7 @@
         });
     }
 
-    // ─── Main Loop ─────────────────────────────────────────────
+    //  Main Loop 
     function loop(timestamp) {
         // FPS counter
         frameCount++;
@@ -1008,7 +1008,7 @@
         requestAnimationFrame(loop);
     }
 
-    // ─── Launch ────────────────────────────────────────────────
+    //  Launch 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init);
     } else {

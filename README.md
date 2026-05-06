@@ -1,4 +1,4 @@
-# 🌌 N-Body Gravitational Simulation
+# N-Body Gravitational Simulation
 
 A computational simulation modeling gravitational interactions of multiple celestial bodies using Newtonian mechanics and numerical integration methods.
 
@@ -6,13 +6,13 @@ A computational simulation modeling gravitational interactions of multiple celes
 ![NumPy](https://img.shields.io/badge/NumPy-Scientific_Computing-013243?logo=numpy)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557c)
 
-## 📖 Overview
+## Overview
 
-**[🌍 Try the Live Web Simulation Here!](https://anshumanug24-ops.github.io/n-body-simulation/)**
+**[ Try the Live Web Simulation Here!](https://anshumanug24-ops.github.io/n-body-simulation/)**
 
 This project implements an N-body gravitational simulation that models the motion of celestial bodies under mutual gravitational attraction. The simulation supports multiple numerical integration schemes and provides real-time visualization of orbital trajectories.
 
-## ✨ Features
+##  Features
 
 - **Multiple Integration Methods**: Euler, Velocity Verlet, and Runge-Kutta 4th order (RK4)
 - **Modular Physics Engine**: Clean architecture with configurable initial conditions
@@ -20,14 +20,14 @@ This project implements an N-body gravitational simulation that models the motio
 - **Energy Conservation Analysis**: Track total system energy to validate numerical accuracy
 - **Preset Scenarios**: Solar system, binary star, figure-eight three-body problem
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Language**: Python 3.8+
 - **Scientific Computing**: NumPy, SciPy
 - **Visualization**: Matplotlib
 - **Data Analysis**: Pandas (optional, for energy logs)
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 ```bash
@@ -43,7 +43,7 @@ python simulation.py
 python simulation.py --scenario binary_star --integrator rk4 --dt 0.001 --steps 10000
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 n-body-simulation/
@@ -63,7 +63,7 @@ n-body-simulation/
     └── presets.py          # Predefined system configurations
 ```
 
-## 🔬 Numerical Methods
+## Numerical Methods
 
 | Method | Order | Energy Conservation | Speed |
 |--------|-------|-------------------|-------|
@@ -79,17 +79,17 @@ $$F = G \frac{m_1 m_2}{r^2}$$
 ### Integration
 Positions and velocities are updated at each timestep using the selected numerical integrator. The Velocity Verlet method is recommended for long-term orbital simulations due to its symplectic (energy-preserving) nature.
 
-## 📊 Results
+## Results
 
 - Successfully simulates stable orbits for 2-body through 10-body systems
 - Velocity Verlet maintains < 0.01% energy drift over 10,000 timesteps
 - RK4 provides highest accuracy for short-duration, high-precision simulations
 
-## 📄 License
+## License
 
 This project is open source under the [MIT License](LICENSE).
 
-## 👤 Author
+## Author
 
 **Anshuman Upadhyay**  
 B.Tech Electrical Engineering, NIT Silchar  
